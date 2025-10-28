@@ -1,0 +1,13 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+header { display:flex; justify-content:space-between; align-items:center; }
+table { border-collapse:collapse; width:100%; }
+table, th, td { border:1px solid #ccc; padding:8px; }
+.messages { color:green; }
+
+.card img {
+  transition: transform 0.2s ease;
+}
+.card:hover img {
+  transform: scale(1.05);
+}
+

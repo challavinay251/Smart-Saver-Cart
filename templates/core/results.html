@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Results for '{{ query }}'</h2>
+{% if products %}
+    <form action="{% url 'checkout' %}" method="post">
+        {% csrf_token %}
+        <table>
+            <tr><th>Product</th><th>Store</th><th>Price</th><th>Select</th></tr>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.store }}</td>
+                <td>₹{{ p.price }}</td>
+                <td><input type="checkbox" name="item_price" value="{{ p.price }}" checked></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <label>Store (for coupon validation): <input type="text" name="store" value="{{ products.0.store }}"></label><br/>
+        <label>Coupon code (optional): <input type="text" name="coupon_code"></label><br/>
+        <button type="submit">Simulate Checkout</button>
+    </form>
+    <h3>Cheapest: ₹{{ cheapest.price }} — {{ cheapest.name }} ({{ cheapest.store }})</h3>
+{% else %}
+    <p>No products found. Try another query.</p>
+{% endif %}
+{% endblock %}
+

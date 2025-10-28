@@ -1,0 +1,133 @@
+{#{% extends 'core/base.html' %}#}
+{#{% block content %}#}
+{##}
+{#<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">#}
+{#  <div class="text-center w-100" style="max-width: 600px;">#}
+{##}
+{#    <h2 class="fw-bold mb-4 text-primary">🔍 SmartSaver Cart</h2>#}
+{#    <p class="text-muted mb-4">Find products, compare prices, and save more with coupons!</p>#}
+{##}
+{#    <!-- 🌟 Search Form -->#}
+{#    <form action="{% url 'search' %}" method="get" class="input-group shadow-lg rounded-pill overflow-hidden">#}
+{#      <input#}
+{#        type="text"#}
+{#        name="q"#}
+{#        class="form-control form-control-lg border-0 ps-4"#}
+{#        placeholder="Search for products like 'headphones', 'phone', 'charger'..."#}
+{#        required#}
+{#      >#}
+{#      <button type="submit" class="btn btn-primary px-4 fw-semibold">Search</button>#}
+{#    </form>#}
+{##}
+{#    <!-- Suggested keywords -->#}
+{#    <div class="mt-4">#}
+{#      <p class="text-muted small mb-2">💡 Try searching for:</p>#}
+{#      <div class="d-flex justify-content-center gap-2 flex-wrap">#}
+{#        <span class="badge bg-light text-dark border">Headphones</span>#}
+{#        <span class="badge bg-light text-dark border">Mobile Phone</span>#}
+{#        <span class="badge bg-light text-dark border">Charger</span>#}
+{#        <span class="badge bg-light text-dark border">Smartwatch</span>#}
+{#        <span class="badge bg-light text-dark border">Laptop</span>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#  </div>#}
+{#</div>#}
+{##}
+{#<!-- Optional: Add smooth hover + animation -->#}
+{#<style>#}
+{#  input.form-control:focus {#}
+{#    box-shadow: none;#}
+{#    outline: none;#}
+{#  }#}
+{#  form.input-group:hover {#}
+{#    transform: scale(1.02);#}
+{#    transition: 0.2s ease;#}
+{#  }#}
+{#  .badge:hover {#}
+{#    background-color: #0d6efd;#}
+{#    color: #fff;#}
+{#    transition: 0.3s ease;#}
+{#    cursor: pointer;#}
+{#  }#}
+{#</style>#}
+{##}
+{#{% endblock %}#}
+{% extends 'core/base.html' %}
+{% block content %}
+
+<!-- 🌈 Background Section -->
+<div class="d-flex justify-content-center align-items-center"
+     style="min-height: 80vh; background: linear-gradient(135deg, #f3f8ff, #e3f2fd);">
+
+  <div class="text-center bg-white shadow-lg rounded-5 p-5 w-100" style="max-width: 650px;">
+
+    <!-- Title and Subtitle -->
+    <h1 class="fw-bold mb-3 text-primary">
+      🛒 SmartSaver Cart
+    </h1>
+    <p class="text-secondary fs-5 mb-4">
+      Compare prices across stores, apply the best coupons automatically, and save smarter!
+    </p>
+
+    <!-- 🔍 Search Form -->
+    <form action="{% url 'search' %}" method="get"
+          class="input-group shadow-sm rounded-pill overflow-hidden mx-auto"
+          style="max-width: 500px;">
+      <input
+        type="text"
+        name="q"
+        class="form-control form-control-lg border-0 ps-4"
+        placeholder="Search for products (e.g., 'shoes', 'headphones', 'phone')"
+        required
+      >
+      <button type="submit" class="btn btn-primary px-4 fw-semibold">
+        Search
+      </button>
+    </form>
+
+    <!-- 💡 Suggested Keywords -->
+    <div class="mt-4">
+      <p class="text-muted small mb-2">💡 Try searching for:</p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <span class="badge suggestion">Headphones</span>
+        <span class="badge suggestion">Smartwatch</span>
+        <span class="badge suggestion">Mobile Phone</span>
+        <span class="badge suggestion">Charger</span>
+        <span class="badge suggestion">Laptop</span>
+        <span class="badge suggestion">Shoes</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🌟 Style Enhancements -->
+<style>
+  body {
+    background-color: #f8f9fa;
+  }
+  .badge.suggestion {
+    background: #ffffff;
+    color: #0d6efd;
+    border: 1px solid #dee2e6;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .badge.suggestion:hover {
+    background: #0d6efd;
+    color: #fff;
+    cursor: pointer;
+    transform: translateY(-3px);
+  }
+  form.input-group:hover {
+    transform: scale(1.03);
+    transition: transform 0.2s ease;
+  }
+  input.form-control:focus {
+    box-shadow: none;
+    outline: none;
+  }
+</style>
+
+{% endblock %}

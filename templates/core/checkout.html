@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 rounded-4">
+        <h2 class="text-center mb-4">🛒 SmartSaver Cart – Checkout Summary</h2>
+
+        <h4>Items in Your Cart:</h4>
+        <ul class="list-group mb-3">
+            {% for price in items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>Item {{ forloop.counter }}</span>
+                    <span class="fw-bold text-success">₹{{ price }}</span>
+                </li>
+            {% empty %}
+                <li class="list-group-item text-center text-muted">No items added.</li>
+            {% endfor %}
+        </ul>
+
+        <p><strong>Store:</strong> {{ store|default:"N/A" }}</p>
+        <p><strong>Original Total:</strong> ₹{{ total|floatformat:2 }}</p>
+
+        {% if applied_coupon %}
+            <div class="alert alert-success">
+                <strong>Coupon Applied:</strong> "{{ applied_coupon.code }}" — You saved ₹{{ total|floatformat:2|add:"-"|add:final_total|floatformat:2 }}
+            </div>
+        {% else %}
+            <div class="alert alert-warning">No coupon applied manually.</div>
+        {% endif %}
+
+        {% if auto_best_coupon %}
+            <div class="alert alert-info">
+                💡 <strong>Best Auto Coupon Suggestion:</strong> "{{ auto_best_coupon.code }}" saves you even more!
+            </div>
+        {% endif %}
+
+        <hr>
+        <h4>
+            Final After Auto Coupon:
+            <span class="text-success fw-bold">₹{{ auto_best_total|floatformat:2 }}</span>
+        </h4>
+
+        <p class="mt-3 text-success fw-bold fs-5">
+            🎉 You Saved ₹{{ total|floatformat:2|add:"-"|add:auto_best_total|floatformat:2 }}
+        </p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'home' %}" class="btn btn-primary px-4 py-2 rounded-pill">← Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
